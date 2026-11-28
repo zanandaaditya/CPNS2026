@@ -3,200 +3,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tips Memilih Formasi CASN Nasional</title>
+<title>CPNS 2026</title>
+<meta name="description" content="Tips memilih formasi CPNS 2026 dan tabel lengkap formasi Seleksi CASN Nasional dari SSCASN BKN.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tenang dan teliti, seperti petugas yang membantu membaca pengumuman resmi.
-   IDEA: lampiran pengumuman formasi yang dicetak lalu ditandai stabilo oleh pelamar.
-   PICTURE: tabel formasi itu sendiri; angka kebutuhan diberi sapuan stabilo kuning.
-   COLOUR and TYPE: biru SSCASN #1270a0 sebagai bidang utama, putih, tinta gelap, stabilo #ffe14a. Plus Jakarta Sans.
-   LAYOUT: pita judul biru dengan angka ringkas, deret tips, lalu filter dan tabel lebar penuh. */
+/* VOICE: cerah dan menenangkan, seperti langit pagi sebelum hari tes; teliti saat masuk ke tabel.
+   IDEA: langit cerah dari referensi Aeline, dengan kartu-kartu instansi yang melayang membentuk lengkung.
+   PICTURE: lengkung kartu berisi data asli per instansi (kebutuhan, jumlah formasi, gaji), di atas awan.
+   COLOUR and TYPE: biru langit #1468c8 ke #a6d4f8, aksen lime #d8f667, kartu putih. Plus Jakarta Sans + DM Mono untuk navigasi dan tombol.
+   LAYOUT: hero membulat dengan inset 10px, tips dua kolom dengan judul besar di tengah, lalu panel filter dan tabel dalam kartu putih.
+   Alasan (R-31):
+   - Biru langit dan lime: palet referensi pemilik; biru membawa suasana instansi publik, lime hanya untuk satu hal penting (kebutuhan + CTA utama).
+   - Plus Jakarta Sans: grotesk geometris seperti di referensi, dan dinamai dari Jakarta, cocok untuk produk Indonesia.
+   - DM Mono kapital kecil hanya di navigasi dan tombol: motif identitas dari referensi, tidak dipakai di judul atau label konten.
+   - Kartu melengkung: motif utama referensi; di sini tiap kartu adalah tombol filter instansi, bukan hiasan.
+   - Panah hanya di CTA utama: meniru tombol bulat gelap di referensi, satu kali saja.
+   - Tema gelap mengikuti setelan perangkat (langit malam), tanpa tombol tema. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0f1a21);--ink:light-dark(#16191d,#e8eef2);--soft:light-dark(#5b6670,#9fb0bc);
-  --line:light-dark(#dfe5ea,#24333d);--tint:light-dark(#f2f7fa,#15232c);
-  --blue:light-dark(#1270a0,#1a6e99);--blue-ink:light-dark(#0d5a82,#7cc3e8);--blue-deep:light-dark(#0b4c6e,#0b3247);
-  --mark:light-dark(#ffe14a,#d8b800);--mark-ink:#1b1700;--chip:light-dark(#eef3f6,#1b2b35);--hit:light-dark(#fff3b0,#4a4000)}
+  --bg:light-dark(#ffffff,#0b1520);--surface:light-dark(#ffffff,#111f2e);--tint:light-dark(#eef5fc,#0e1b29);
+  --ink:light-dark(#0f1b2a,#e7eef6);--soft:light-dark(#4d5d70,#a3b5c8);--line:light-dark(#dbe6f0,#1f3245);
+  --blue:light-dark(#1468c8,#5aa8ef);--blue-ink:light-dark(#0f58ab,#8cc4f5);
+  --sky1:light-dark(#0f5cb8,#061a33);--sky2:light-dark(#1f74cf,#0f3563);--sky3:light-dark(#a6d4f8,#2a5f96);
+  --lime:#d8f667;--lime-ink:#14220a;--lime-soft:light-dark(#effcc4,#2e3a10);--chip:light-dark(#eef3f8,#18293b);
+  --cloud-o:light-dark(1,.32);--card-sh:0 18px 40px -18px rgba(9,40,80,.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
 a{color:var(--blue-ink)}
-h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+a[href],button:not(:disabled),select,summary,label[for],label:has(input){cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 
-header{background:var(--blue);color:#fff}
-header .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
-header h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.02em}
-header p{margin:14px 0 0;max-width:60ch;color:#dcecf5;font-size:17px}
-.src{font-size:14px;color:#bcdcec;margin-top:12px}.src a{color:#fff}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ffffff55}
-.figs div{padding:14px 0 4px;border-bottom:1px solid #ffffff33}
-.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-.figs span{font-size:14px;color:#cfe6f2}
-.figs .k b{display:inline;background:var(--mark);color:var(--mark-ink);padding:0 8px;border-radius:3px 9px 4px 10px}
+/* Hero */
+.hero{position:relative;margin:10px;border-radius:28px;overflow:hidden;color:#fff;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 50%,var(--sky3) 100%);isolation:isolate}
+.clouds{position:absolute;left:0;right:0;bottom:0;width:100%;height:64%;z-index:-1;opacity:var(--cloud-o)}
+.top{display:flex;align-items:center;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.nav{display:flex;gap:4px;margin:0 auto}
+.nav a{color:#fff;text-decoration:none;padding:12px 14px;border-radius:999px}
+.nav a:hover{background:#ffffff1f}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;border:0;text-decoration:none;font-weight:500;white-space:nowrap}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-lime:hover{background:#e6fb8f}
+.btn:active,.reset:active,.pager button:active:not(:disabled),.nav a:active{transform:translateY(1px)}
+.card:active{filter:brightness(.96)}
+.jb:active{opacity:.75}
+.btn-deep{background:#0b3f7acc;color:#fff;box-shadow:inset 0 0 0 1px light-dark(transparent,#ffffff40)}.btn-deep:hover{background:#0b3f7a}
+.btn .go{display:grid;place-items:center;width:32px;height:32px;margin-right:-14px;border-radius:50%;background:var(--lime-ink);color:var(--lime)}
+.intro{text-align:center;padding:clamp(40px,7vw,88px) 0 0}
+.hero h1{font-size:clamp(36px,5.6vw,64px);font-weight:600;letter-spacing:-.035em;max-width:16ch;margin:0 auto}
+.hero h1 span{display:block;color:#cfe7ff}
+.intro p{margin:18px auto 0;max-width:52ch;font-size:17px;color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 
-.tips{background:var(--tint);border-bottom:1px solid var(--line)}
-.tips h2{font-size:24px;font-weight:800;margin-bottom:18px}
-.tipgrid{display:grid;gap:22px 32px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.tip h3{font-size:16px;font-weight:700;margin-bottom:4px;color:var(--blue-ink)}
-.tip p{margin:0;font-size:15px;color:var(--soft)}
-.tip p b{color:var(--ink)}
+.arc{--sp:clamp(112px,11.4vw,156px);--cw:clamp(112px,10.6vw,148px);position:relative;height:300px;margin:44px auto 0;perspective:1300px;perspective-origin:50% 20%}
+.card{position:absolute;left:50%;top:14px;width:var(--cw);height:200px;padding:14px;border:1px solid transparent;border-radius:18px;text-align:left;
+  background:var(--surface);color:var(--ink);box-shadow:var(--card-sh);display:flex;flex-direction:column;gap:4px;
+  transform:translateX(calc(-50% + var(--d) * var(--sp))) translateY(var(--ty)) translateZ(var(--tz)) rotateY(var(--ry));
+  animation:fan .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 60ms);transition:box-shadow .2s,filter .2s}
+.card:hover{box-shadow:0 26px 50px -16px rgba(9,40,80,.6);filter:brightness(1.03)}
+.card .ci{font-size:12.5px;font-weight:700;line-height:1.25;color:var(--soft)}
+.card b{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:auto;font-variant-numeric:tabular-nums}
+.card .cu{font-size:12.5px;color:var(--soft)}
+.card .bar{height:6px;border-radius:3px;background:var(--chip);margin-top:8px;overflow:hidden}
+.card .bar i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.card .cf{font-size:12px;color:var(--soft);margin-top:6px}
+.card.dark{width:calc(var(--cw) + 30px);height:226px;top:0;background:light-dark(#0f1b2a,#030d18);border-color:light-dark(transparent,#2c4a6b);color:#fff}
+.card.dark .ci,.card.dark .cu,.card.dark .cf{color:#b9c8d8}
+.card.dark b{font-size:38px;color:var(--lime)}
+.card.lime{background:var(--lime);color:var(--lime-ink)}
+.card.lime .ci,.card.lime .cu,.card.lime .cf{color:#3a4a1c}
+.card.ghost{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.card.ghost b{font-size:15px;color:var(--soft);font-weight:600}
+@keyframes fan{from{opacity:0;transform:translateX(-50%) translateY(70px) translateZ(-260px) rotateY(0)}}
+.proof{text-align:center;padding:0 16px 30px}
+.proof span{display:inline-block;background:#ffffffd9;color:#0f1b2a;border-radius:999px;padding:6px 14px;font-size:13.5px}
+.proof a{color:#0f58ab}
 
-.tool h2{font-size:28px;font-weight:800}
-.tool .lede{margin:6px 0 18px;color:var(--soft)}
-.filters{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.f{display:flex;flex-direction:column;gap:5px}.f.w2{grid-column:span 2}
-.f label,.f .lb{font-size:13px;font-weight:600;color:var(--soft)}
-.f input,.f select{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;width:100%}
-.f[hidden]{display:none}
-.f input:focus,.f select:focus{border-color:var(--blue)}
+/* Tips */
+.tips{padding:clamp(56px,8vw,104px) 0 clamp(40px,6vw,72px)}
+.tips h2{font-size:clamp(30px,4.2vw,50px);font-weight:600;letter-spacing:-.03em;text-align:center;max-width:22ch;margin:0 auto;line-height:1.18}
+.tok{display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-.14em;margin:0 .08em}
+.tok svg{width:.56em;height:.56em}
+.tok.b{background:var(--blue);color:#fff}.tok.l{background:var(--lime);color:var(--lime-ink)}
+.tips h2 .mute{color:var(--soft)}
+.tiplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:clamp(36px,5vw,60px);padding:0;list-style:none}
+.tiplist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--blue-ink)}
+.tiplist h3{font-size:17px;font-weight:700;margin-bottom:4px}
+.tiplist p{margin:0;font-size:15.5px;color:var(--soft)}
+.tiplist p b{color:var(--ink)}
+
+/* Formasi */
+.formasi{background:var(--tint);margin:0 10px 10px;border-radius:28px;padding:clamp(32px,5vw,64px) 0}
+.fhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.fhead h2{font-size:clamp(30px,3.6vw,42px);font-weight:600;letter-spacing:-.03em}
+.fhead p{margin:6px 0 0;color:var(--soft)}
+.panel{background:var(--surface);border-radius:22px;padding:18px}
+.filters{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.f{display:flex;flex-direction:column;gap:5px}.f.w2{grid-column:span 2}.f[hidden]{display:none}
+.f label{font-size:13px;font-weight:600;color:var(--soft)}
+.f input,.f select{height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:16px;width:100%}
+.f input:hover,.f select:hover{border-color:var(--blue)}
 .f small{font-size:13px;color:var(--soft)}
-.checks{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;grid-column:1/-1}
-.checks label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.checks{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;grid-column:1/-1}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 .checks input{width:18px;height:18px;accent-color:var(--blue)}
-.reset{margin-left:auto;height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;border-radius:8px;cursor:pointer;font-weight:600}
-.reset:hover{border-color:var(--blue);color:var(--blue-ink)}
-.summary{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline;margin:20px 0 10px;font-size:15px;color:var(--soft)}
+.reset{margin-left:auto;min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;border-radius:999px}
+.reset:hover{border-color:var(--ink)}
+.summary{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;margin:22px 4px 10px;font-size:15px;color:var(--soft)}
 .summary b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tablecard{background:var(--surface);border-radius:22px;padding:6px 14px}
 
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-thead th{position:sticky;top:0;z-index:2;background:var(--bg);text-align:left;font-size:13px;font-weight:700;color:var(--soft);padding:10px 10px;border-bottom:2px solid var(--ink);vertical-align:bottom}
-tbody td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-tr.row{cursor:pointer}tr.row:hover td{background:var(--tint)}
-tr.row.open td{background:var(--tint);border-bottom-color:transparent}
+thead th{text-align:left;font-size:13px;font-weight:700;color:var(--soft);padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:bottom}
+tbody td{padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tr.row:hover td,tr.row.open td{background:var(--tint)}
+tr.row.open td{border-bottom-color:transparent}
 .no{color:var(--soft);font-variant-numeric:tabular-nums;text-align:right;width:3.2em}
-.jb{font-weight:700;font-size:15px;line-height:1.35;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:flex;gap:8px;align-items:flex-start;min-height:24px}
+.jb{font-weight:700;font-size:15px;line-height:1.35;text-align:left;background:none;border:0;padding:0;display:flex;gap:8px;align-items:flex-start}
+.jb:hover span{text-decoration:underline;text-underline-offset:3px}
 .jb svg{flex:none;margin-top:3px;transition:transform .2s}
 .open .jb svg{transform:rotate(90deg)}
-.ev{display:block;font-size:13px;color:var(--soft);margin:4px 0 0 22px}
+.sub{display:block;font-size:13px;color:var(--soft);margin:4px 0 0 22px}
 .inst{font-weight:600}.lok{color:var(--soft);font-size:13.5px;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:13px;line-height:1.45}
-.chip.hit{background:var(--hit);font-weight:700}
+.chip{background:var(--chip);border-radius:8px;padding:2px 8px;font-size:13px;line-height:1.45}
+.chip.hit{background:var(--lime-soft);font-weight:700}
 .more{font-size:13px;color:var(--blue-ink);font-weight:600;padding:2px 0}
 .none{font-size:13px;color:var(--soft);font-style:italic}
 .jf{font-size:13px;font-weight:600;white-space:nowrap}
-.jf.sp{color:var(--blue-ink);border:1px solid currentColor;border-radius:6px;padding:1px 7px;white-space:normal;display:inline-block}
+.jf.sp{color:var(--blue-ink);border:1px solid currentColor;border-radius:8px;padding:1px 7px;white-space:normal;display:inline-block}
 .gaji{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .gaji.na{font-weight:400;color:var(--soft);font-size:13px;white-space:normal}
 .keb{text-align:right;white-space:nowrap}
-.hl{display:inline-block;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;color:var(--mark-ink);padding:0 9px;border-radius:3px 10px 4px 11px;background:linear-gradient(100deg,var(--mark),var(--mark)) no-repeat left/100% 100%;animation:swipe .45s ease-out both}
-.keb small{display:block;font-size:12px;color:var(--soft);margin-top:2px}
-@keyframes swipe{from{background-size:0 100%}to{background-size:100% 100%}}
-@media (prefers-reduced-motion:reduce){.hl{animation:none}.jb svg{transition:none}}
+.pill{display:inline-block;min-width:44px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;color:var(--lime-ink);background:var(--lime);padding:3px 12px;border-radius:999px}
+.keb small{display:block;font-size:12px;color:var(--soft);margin-top:3px}
 .kt{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.4}
 .kt li{position:relative;padding-left:12px;margin-bottom:4px}
 .kt li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .kt .std{color:var(--soft);padding-left:0}.kt .std::before{display:none}
-
-tr.det td{padding:0 10px 22px;background:var(--tint);border-bottom:1px solid var(--line)}
+tr.det td{padding:0 10px 24px;background:var(--tint)}
 .detail{display:grid;gap:22px 36px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:4px 0 0 calc(3.2em + 10px)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:0}
 .facts dt{font-size:12.5px;color:var(--soft);font-weight:600}.facts dd{margin:0;font-weight:600}
-.detail h4{margin:18px 0 8px;font-size:14px;font-weight:700}
-.detail h4:first-child{margin-top:0}
+.detail h3{margin:18px 0 8px;font-size:14px;font-weight:700;line-height:1.3}
+.detail h3:first-child{margin-top:0}
 .jd{margin:0;font-size:14.5px;max-width:68ch}
 .grp{margin-bottom:10px}.grp b{display:block;font-size:13px;margin-bottom:4px}
-.docs{margin:0;padding:0;list-style:none;counter-reset:d}
+.docs{margin:0;padding:0;list-style:none}
 .docs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;white-space:pre-line}
-.tag{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px;height:max-content;white-space:nowrap}
-.tag.u{background:var(--chip);color:var(--soft)}.tag.t{background:var(--mark);color:var(--mark-ink)}
+.tag{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;height:max-content;white-space:nowrap}
+.tag.u{background:var(--chip);color:var(--soft)}.tag.t{background:var(--lime);color:var(--lime-ink)}
 .opt{color:var(--soft);font-size:12.5px}
 .offi{font-size:14px;margin-top:14px}
-
 .pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:22px 0 0}
-.pager button{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums}
+.pager button{min-width:44px;height:44px;padding:0 14px;border:1px solid var(--line);background:var(--surface);border-radius:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.pager button:hover:not(:disabled){border-color:var(--ink)}
 .pager button[aria-current=page]{background:var(--blue);border-color:var(--blue);color:#fff}
-.pager button:disabled{opacity:.4;cursor:default}
+.pager button:disabled{opacity:.45}
 .state{padding:48px 16px;text-align:center;color:var(--soft)}
 .state b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
-footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-footer p{margin:0 0 6px;max-width:80ch}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite;margin-bottom:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:flex-end}
+footer p{margin:0 0 6px;max-width:72ch}
+.credit{font-weight:700;color:var(--ink);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.card,.spin{animation:none}.jb svg,.card{transition:none}}
 
-@media(max-width:1000px){header .wrap{grid-template-columns:minmax(0,1fr)}.tipgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr);padding-left:0}}
+@media(max-width:1000px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr);padding-left:0}.tiplist{gap:0 32px}}
+@media(max-width:900px){
+  .arc{height:auto;perspective:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 16px 24px;margin-top:36px;scrollbar-width:none}
+  .arc::-webkit-scrollbar{display:none}
+  .card,.card.dark{position:relative;left:auto;top:auto;transform:none;animation:none;flex:none;scroll-snap-align:center;width:160px;height:200px}
+  .card.ghost{display:none}.card.dark{order:-2}.card.lime{order:-1}
+}
 @media(max-width:860px){
   table{font-size:14px}thead{display:none}
   tbody tr.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 4px;border-bottom:1px solid var(--line)}
-  tbody tr.row td{border:0;padding:4px 0}
+  tbody tr.row td{border:0;padding:4px 0;background:none!important}
   td.no{display:none}td.c-jb{grid-column:1}td.keb{grid-column:2;grid-row:1}
   td.c-in,td.c-pd,td.c-jf,td.c-gj,td.c-kt{grid-column:1/-1;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
   td.c-in::before,td.c-pd::before,td.c-jf::before,td.c-gj::before,td.c-kt::before{content:attr(data-l);font-size:12.5px;font-weight:600;color:var(--soft)}
-  tr.row.open{background:var(--tint)}tr.det{display:block}tr.det td{display:block;padding:4px 4px 20px}
+  tr.row.open{background:var(--tint);border-radius:14px 14px 0 0}tr.det{display:block}tr.det td{display:block;padding:4px 4px 20px;border-radius:0 0 14px 14px}
+  .tablecard{padding:4px 10px}
 }
-@media(max-width:600px){.tipgrid,.filters{grid-template-columns:minmax(0,1fr)}.f.w2{grid-column:auto}.reset{margin-left:0}}
+@media(max-width:700px){.nav{display:none}.top .btn{margin-left:auto}.tiplist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero,.formasi{margin-left:6px;margin-right:6px;border-radius:22px}.filters{grid-template-columns:minmax(0,1fr)}.f.w2{grid-column:auto}.reset{margin-left:0}.ctas .btn{flex:1 1 100%;justify-content:center}}
 </style>
 </head>
 <body>
-<header class="band">
+<header class="hero" id="top">
+  <svg class="clouds" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cA" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0042 0.0105" numOctaves="5" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.6 0 0 0 -1.55"/></filter>
+      <filter id="cB" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0042 0.0105" numOctaves="5" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .74 0 0 0 0 .84 0 0 0 0 .95 3.6 0 0 0 -1.4"/></filter>
+      <linearGradient id="cF" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#fff"/></linearGradient>
+      <mask id="cM"><rect width="1440" height="560" fill="url(#cF)"/></mask>
+    </defs>
+    <g mask="url(#cM)"><rect width="1440" height="560" filter="url(#cB)" transform="translate(0 16)"/><rect width="1440" height="560" filter="url(#cA)"/></g>
+  </svg>
   <div class="wrap">
-    <div>
-      <h1>Memilih formasi CASN Nasional 2026 dengan teliti</h1>
-      <p>Seluruh formasi Seleksi CASN Nasional 2026 dari SSCASN BKN, dalam satu tabel. Saring dengan jurusan di ijazahmu, bandingkan kebutuhan dan gaji, lalu buka baris untuk membaca syarat lengkapnya.</p>
-      <div class="src">Sumber: <a href="https://sscasn.bkn.go.id/daftar-formasi/">sscasn.bkn.go.id/daftar-formasi</a>. <span id="upd">Memuat data…</span></div>
+    <div class="top">
+      <a class="brand" href="#top" aria-label="CPNS 2026, kembali ke atas">
+        CPNS 2026
+      </a>
+      <nav class="nav mono" aria-label="Navigasi utama">
+        <a href="#tips">Tips</a><a href="#formasi">Formasi</a><a href="https://sscasn.bkn.go.id/daftar-formasi/">SSCASN resmi</a>
+      </nav>
+      <a class="btn btn-lime mono" href="#formasi">Cari formasi</a>
     </div>
-    <div class="figs" id="figs" aria-live="polite">
-      <div><b id="fTot">–</b><span>formasi</span></div>
-      <div class="k"><b id="fKeb">–</b><span><br>orang dibutuhkan</span></div>
-      <div><b id="fIns">–</b><span>instansi</span></div>
-      <div><b id="fKet">–</b><span>formasi dengan syarat tambahan</span></div>
+    <div class="intro">
+      <h1>Pilih formasi CPNS 2026 <span>yang benar‑benar cocok</span></h1>
+      <p>Semua formasi Seleksi CASN Nasional 2026 dalam satu tabel. Cocokkan dengan jurusan di ijazahmu, bandingkan kebutuhan dan gaji, lalu baca syaratnya sebelum mendaftar.</p>
+      <div class="ctas">
+        <a class="btn btn-deep mono" href="#tips">Baca tips dulu</a>
+        <a class="btn btn-lime mono" href="#formasi">Cocokkan jurusanku <span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
     </div>
   </div>
+  <div class="arc" id="arc" aria-label="Kebutuhan per instansi. Pilih kartu untuk menyaring tabel.">
+    <div class="card dark" style="--d:0;--ty:0px;--tz:0px;--ry:0deg;--k:0"><span class="ci">Memuat data formasi…</span><b>–</b><span class="cu">orang dibutuhkan</span></div>
+  </div>
+  <div class="proof"><span id="upd">Mengambil data dari SSCASN BKN…</span></div>
 </header>
 
-<section class="band tips" aria-labelledby="tipsH">
-  <div class="wrap">
-    <h2 id="tipsH">Enam hal yang perlu dicek sebelum memilih</h2>
-    <div class="tipgrid">
-      <div class="tip"><h3>Jurusan harus persis sama</h3><p>Ijazah yang diunggah wajib sesuai kualifikasi pendidikan formasi. Ketik nama prodi persis seperti di ijazah dan <b>pilih dari daftar</b> agar pencocokannya tepat.</p></div>
-      <div class="tip"><h3>Perhatikan angka kebutuhan</h3><p><b id="tOne">–</b> formasi hanya membutuhkan 1 orang. Kebutuhan besar tidak menjamin persaingan ringan, tetapi kursi yang diperebutkan lebih banyak.</p></div>
-      <div class="tip"><h3>Pahami jenis formasi</h3><p>Formasi <b>Lulusan Terbaik</b>, <b>Penyandang Disabilitas</b>, dan <b>Putra/Putri Papua</b> hanya untuk pelamar yang memenuhi kriterianya, dengan dokumen pembuktian tambahan.</p></div>
-      <div class="tip"><h3>Siapkan dokumen tambahan lebih awal</h3><p>Kolom Keterangan menandai syarat di luar dokumen umum, misalnya surat dokter PNS dengan BMI, sertifikat TOEFL, atau surat keterangan belum menikah.</p></div>
-      <div class="tip"><h3>Cek batas usia tiap formasi</h3><p>Sebagian besar formasi menerima usia <b>18–35 tahun</b>, tetapi ada yang sampai 40 tahun dan ada yang lebih ketat, misalnya 18–24 tahun. Angka pasti ada di detail tiap formasi.</p></div>
-      <div class="tip"><h3>Baca gaji sebagai estimasi</h3><p>Rentang gaji adalah estimasi dari instansi dan bedanya jauh antarinstansi, saat ini <b id="tGaji">–</b> per bulan. Bandingkan dengan biaya hidup di lokasi penempatan.</p></div>
-    </div>
-  </div>
-</section>
+<main>
+  <section class="tips wrap" id="tips" aria-labelledby="tipsH">
+    <h2 id="tipsH">Formasi yang tepat dimulai dari jurusan <span class="tok b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span> yang cocok <span class="mute">dan dokumen <span class="tok l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M9 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></span> yang siap</span></h2>
+    <ul class="tiplist">
+      <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <div><h3>Jurusan harus persis sama</h3><p>Ijazah yang diunggah wajib sesuai kualifikasi pendidikan formasi. Ketik nama prodi seperti tertulis di ijazah, lalu <b>pilih dari daftar</b> agar pencocokannya tepat.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.6M18 14.5c2 .8 3 2.7 3 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div><h3>Perhatikan angka kebutuhan</h3><p><b id="tOne">–</b> formasi hanya membutuhkan 1 orang. Kebutuhan besar tidak menjamin persaingan ringan, tetapi kursi yang diperebutkan lebih banyak.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 17c.8-1.8 2.3-2.6 4-2.6s3.2.8 4 2.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div><h3>Pahami jenis formasi</h3><p>Formasi <b>Lulusan Terbaik</b>, <b>Penyandang Disabilitas</b>, dan <b>Putra/Putri Papua</b> hanya untuk pelamar yang memenuhi kriterianya, dengan dokumen pembuktian tambahan.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+        <div><h3>Siapkan dokumen tambahan lebih awal</h3><p>Kolom Keterangan menandai syarat di luar dokumen umum, misalnya surat dokter PNS dengan BMI, sertifikat TOEFL, atau surat keterangan belum menikah.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div><h3>Cek batas usia tiap formasi</h3><p>Sebagian besar formasi menerima usia <b>18–35 tahun</b>, tetapi ada yang sampai 40 tahun dan ada yang lebih ketat, misalnya 18–24 tahun. Angka pasti ada di detail tiap formasi.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M15 14.5h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div><h3>Baca gaji sebagai estimasi</h3><p>Rentang gaji adalah estimasi dari instansi dan bedanya jauh antarinstansi, saat ini <b id="tGaji">–</b> per bulan. Bandingkan dengan biaya hidup di lokasi penempatan.</p></div></li>
+    </ul>
+  </section>
 
-<main class="band tool" aria-labelledby="toolH">
-  <div class="wrap">
-    <h2 id="toolH">Daftar formasi</h2>
-    <p class="lede">Klik baris untuk melihat uraian tugas, semua jurusan yang diterima, dan daftar dokumen.</p>
-
-    <form class="filters" id="filters" autocomplete="off">
-      <div class="f w2"><label for="q">Cari jabatan, instansi, atau lokasi</label><input id="q" type="search" placeholder="Misal: analis, Kejaksaan, Regional Jawa"></div>
-      <div class="f w2"><label for="jur">Jurusan di ijazahmu</label><input id="jur" list="jurList" type="search" placeholder="Misal: S-1 Akuntansi"><datalist id="jurList"></datalist><small id="jurHint">Pilih dari daftar untuk pencocokan persis. Mengetik sebagian nama menampilkan semua jurusan yang mirip.</small></div>
-      <div class="f"><label for="jj">Jenjang</label><select id="jj"><option value="">Semua jenjang</option></select></div>
-      <div class="f"><label for="ins">Instansi</label><select id="ins"><option value="">Semua instansi</option></select></div>
-      <div class="f"><label for="jf">Jenis formasi</label><select id="jf"><option value="">Semua jenis</option></select></div>
-      <div class="f" id="wPg"><label for="pg">Jenis pengadaan</label><select id="pg"><option value="">Semua pengadaan</option></select></div>
-      <div class="f" id="wEv"><label for="ev">Seleksi</label><select id="ev"><option value="">Semua seleksi</option></select></div>
-      <div class="f"><label for="sort">Urutkan</label><select id="sort">
-        <option value="">Urutan SSCASN</option><option value="keb">Kebutuhan terbanyak</option><option value="gaji">Gaji tertinggi</option><option value="az">Nama jabatan A–Z</option></select></div>
-      <div class="checks">
-        <label><input type="checkbox" id="cGaji"> Hanya yang mencantumkan gaji</label>
-        <label><input type="checkbox" id="cStd"> Hanya dokumen umum (tanpa syarat tambahan)</label>
-        <button type="button" class="reset" id="reset">Hapus semua filter</button>
+  <section class="formasi" id="formasi" aria-labelledby="toolH">
+    <div class="wrap">
+      <div class="fhead">
+        <div><h2 id="toolH">Daftar formasi</h2><p>Pilih baris untuk melihat uraian tugas, semua jurusan yang diterima, dan daftar dokumen.</p></div>
       </div>
-    </form>
-
-    <div class="summary" aria-live="polite"><span id="sum">Memuat data formasi…</span><span id="sumKeb"></span></div>
-
-    <table class="stack" id="tbl">
-      <thead><tr><th class="no">No</th><th>Nama jabatan</th><th>Instansi dan lokasi penempatan</th><th>Kualifikasi pendidikan</th><th>Jenis formasi</th><th>Range gaji</th><th class="keb">Kebutuhan</th><th>Keterangan</th></tr></thead>
-      <tbody id="tb"><tr><td colspan="8" class="state"><b>Memuat data…</b>Sebentar, daftar formasi sedang diambil.</td></tr></tbody>
-    </table>
-    <nav class="pager" id="pager" aria-label="Halaman tabel"></nav>
-  </div>
+      <form class="panel filters" id="filters" autocomplete="off">
+        <div class="f w2"><label for="q">Cari jabatan, instansi, atau lokasi</label><input id="q" type="search" placeholder="Misal: analis, Kejaksaan, Regional Jawa"></div>
+        <div class="f w2"><label for="jur">Jurusan di ijazahmu</label><input id="jur" list="jurList" type="search" placeholder="Misal: S-1 Akuntansi"><datalist id="jurList"></datalist><small id="jurHint">Pilih dari daftar untuk pencocokan persis. Mengetik sebagian nama menampilkan semua jurusan yang mirip.</small></div>
+        <div class="f"><label for="jj">Jenjang</label><select id="jj"><option value="">Semua jenjang</option></select></div>
+        <div class="f"><label for="ins">Instansi</label><select id="ins"><option value="">Semua instansi</option></select></div>
+        <div class="f"><label for="jf">Jenis formasi</label><select id="jf"><option value="">Semua jenis</option></select></div>
+        <div class="f" id="wPg"><label for="pg">Jenis pengadaan</label><select id="pg"><option value="">Semua pengadaan</option></select></div>
+        <div class="f" id="wEv"><label for="ev">Seleksi</label><select id="ev"><option value="">Semua seleksi</option></select></div>
+        <div class="f"><label for="sort">Urutkan</label><select id="sort"><option value="">Urutan SSCASN</option><option value="keb">Kebutuhan terbanyak</option><option value="gaji">Gaji tertinggi</option><option value="az">Nama jabatan A–Z</option></select></div>
+        <div class="checks">
+          <label><input type="checkbox" id="cGaji"> Hanya yang mencantumkan gaji</label>
+          <label><input type="checkbox" id="cStd"> Hanya dokumen umum (tanpa syarat tambahan)</label>
+          <button type="button" class="reset" id="reset">Hapus semua filter</button>
+        </div>
+      </form>
+      <div class="summary" aria-live="polite"><span id="sum">Memuat data formasi…</span><span id="sumKeb"></span></div>
+      <div class="tablecard">
+        <table id="tbl">
+          <thead><tr><th class="no">No</th><th>Nama jabatan</th><th>Instansi dan lokasi penempatan</th><th>Kualifikasi pendidikan</th><th>Jenis formasi</th><th>Range gaji</th><th class="keb">Kebutuhan</th><th>Keterangan</th></tr></thead>
+          <tbody id="tb"><tr><td colspan="8" class="state"><span class="spin" aria-hidden="true"></span><b>Memuat data…</b>Daftar formasi sedang diambil dari SSCASN.</td></tr></tbody>
+        </table>
+      </div>
+      <nav class="pager" id="pager" aria-label="Halaman tabel"></nav>
+    </div>
+  </section>
 </main>
 
-<footer class="band">
+<footer>
   <div class="wrap">
-    <p>Data diambil dari daftar formasi publik SSCASN BKN dan disegarkan paling lambat setiap 10 menit. Selalu cocokkan dengan <a href="https://sscasn.bkn.go.id/daftar-formasi/">laman resmi SSCASN</a> dan pengumuman instansi sebelum mendaftar.</p>
-    <p>Keterangan disusun dari daftar dokumen tiap formasi. Pasfoto, ijazah, transkrip nilai, surat lamaran, dan surat pernyataan standar dihitung sebagai dokumen umum.</p>
+    <div>
+      <p>Data diambil dari daftar formasi publik <a href="https://sscasn.bkn.go.id/daftar-formasi/">SSCASN BKN</a> dan disegarkan paling lambat setiap 10 menit. Selalu cocokkan dengan laman resmi dan pengumuman instansi sebelum mendaftar.</p>
+      <p>Keterangan disusun dari daftar dokumen tiap formasi. Pasfoto, ijazah, transkrip nilai, surat lamaran, dan surat pernyataan standar dihitung sebagai dokumen umum.</p>
+    </div>
+    <p class="credit">Created by Zananda Aditya</p>
   </div>
 </footer>
 
@@ -217,13 +318,14 @@ const jfName=s=>({'UMUM':'Umum','PENYANDANG DISABILITAS':'Penyandang disabilitas
 const jt=v=>nf.format(Math.round(v/1e5)/10);
 const gaji=r=>r.g0&&r.g1?`Rp${jt(r.g0)}–${jt(r.g1)} jt`:(r.g0||r.g1)?`Rp${jt(r.g0||r.g1)} jt`:'';
 const JJ_ORDER=['SLTA/SMK','D-III','D-IV','S-1','S-2','Profesi'];
+const STD=/^(pasfoto|ijazah asli|transkrip nilai|surat lamaran diketik|scan berwarna surat lamaran|surat pernyataan 10|surat lamaran yang ditujukan)/i;
 
 let ROWS=[],TEKS=[],view=[],page=1,openIdx=null;
 const F={q:$('q'),jur:$('jur'),jj:$('jj'),ins:$('ins'),jf:$('jf'),pg:$('pg'),ev:$('ev'),sort:$('sort'),cGaji:$('cGaji'),cStd:$('cStd')};
 
 function fill(sel,vals,label=v=>v){sel.insertAdjacentHTML('beforeend',vals.map(v=>`<option value="${esc(v)}">${esc(label(v))}</option>`).join(''))}
-function save(){try{const o={};for(const k in F)o[k]=F[k].type==='checkbox'?F[k].checked:F[k].value;localStorage.setItem('formasi-filter',JSON.stringify(o))}catch(e){}}
-function restore(){try{const o=JSON.parse(localStorage.getItem('formasi-filter')||'{}');for(const k in o)if(F[k]){if(F[k].type==='checkbox')F[k].checked=!!o[k];else F[k].value=o[k]}}catch(e){}}
+function save(){try{const o={};for(const k in F)o[k]=F[k].type==='checkbox'?F[k].checked:F[k].value;localStorage.setItem('cpns2026-filter',JSON.stringify(o))}catch(e){}}
+function restore(){try{const o=JSON.parse(localStorage.getItem('cpns2026-filter')||'{}');for(const k in o)if(F[k]){if(F[k].type==='checkbox')F[k].checked=!!o[k];else F[k].value=o[k]}}catch(e){}}
 
 function apply(){
   const q=F.q.value.trim().toLowerCase(),jr=F.jur.value.trim().toLowerCase();
@@ -269,15 +371,15 @@ function detail(r){
   const pend=r.jr.length?JJ_ORDER.filter(k=>groups[k]).map(k=>`<div class="grp"><b>${esc(k)} (${groups[k].length})</b><div class="chips">${groups[k].map(i=>`<span class="chip${r._hit&&r._hit[i]?' hit':''}">${esc(r._jt[i])}</span>`).join('')}</div></div>`).join('')
     :'<p class="jd">SSCASN tidak mencantumkan kualifikasi pendidikan untuk formasi ini. Cek pengumuman resmi instansinya.</p>';
   const usia=r.u0!=null&&r.u1!=null?`${r.u0}–${r.u1} tahun`:'–';
-  const docs=r.sy.map(([t,o])=>{const tx=TEKS[t]||'';const std=/^(pasfoto|ijazah asli|transkrip nilai|surat lamaran diketik|scan berwarna surat lamaran|surat pernyataan 10|surat lamaran yang ditujukan)/i.test(tx);
+  const docs=r.sy.map(([t,o])=>{const tx=TEKS[t]||'';const std=STD.test(tx);
     return `<li><span class="tag ${std?'u':'t'}">${std?'Umum':'Tambahan'}</span><span>${esc(tx)}${o?' <span class="opt">(opsional)</span>':''}</span></li>`}).join('');
   return `<div class="detail"><div>
     <dl class="facts"><div><dt>Seleksi</dt><dd>${esc(r.ev)}</dd></div><div><dt>Jenis pengadaan</dt><dd>${esc(r.pg)}</dd></div>
     <div><dt>Rentang usia</dt><dd>${esc(usia)}</dd></div><div><dt>Estimasi gaji</dt><dd>${esc(gaji(r)||'Belum dicantumkan')}</dd></div>
     <div><dt>Kebutuhan</dt><dd>${nf.format(r.n)} orang</dd></div><div><dt>Jenis formasi</dt><dd>${esc(jfName(r.jf))}</dd></div></dl>
-    ${r.jd!=null?`<h4>Uraian tugas</h4><p class="jd">${esc(TEKS[r.jd])}</p>`:''}
-    <h4>Kualifikasi pendidikan${r.jr.length?` (${r.jr.length} jurusan)`:''}</h4>${pend}
-  </div><div><h4>Dokumen yang diminta</h4><ul class="docs">${docs}</ul>
+    ${r.jd!=null?`<h3>Uraian tugas</h3><p class="jd">${esc(TEKS[r.jd])}</p>`:''}
+    <h3>Kualifikasi pendidikan${r.jr.length?` (${r.jr.length} jurusan)`:''}</h3>${pend}
+  </div><div><h3>Dokumen yang diminta</h3><ul class="docs">${docs}</ul>
     <p class="offi">Lihat juga di <a href="https://sscasn.bkn.go.id/daftar-formasi/">laman resmi SSCASN</a> sebelum mendaftar.</p></div></div>`;
 }
 
@@ -286,26 +388,50 @@ function render(){
   const start=(page-1)*PER,slice=view.slice(start,start+PER);
   $('sum').innerHTML=tot?`Menampilkan <b>${nf.format(start+1)}–${nf.format(start+slice.length)}</b> dari <b>${nf.format(tot)}</b> formasi`:'Tidak ada formasi yang cocok';
   $('sumKeb').innerHTML=tot?`Total kebutuhan hasil filter: <b>${nf.format(view.reduce((a,r)=>a+r.n,0))}</b> orang`:'';
-  if(!tot){$('tb').innerHTML='<tr><td colspan="8" class="state"><b>Belum ada formasi yang cocok</b>Coba longgarkan filter jurusan atau jenjang, atau tekan “Hapus semua filter”.</td></tr>';$('pager').innerHTML='';return}
+  if(!tot){$('tb').innerHTML='<tr><td colspan="8" class="state"><b>Belum ada formasi yang cocok</b>Coba longgarkan filter jurusan atau jenjang, atau pilih “Hapus semua filter”.</td></tr>';$('pager').innerHTML='';return}
   $('tb').innerHTML=slice.map((r,k)=>{const i=start+k,open=openIdx===i,g=gaji(r);
     return `<tr class="row${open?' open':''}" data-i="${i}">
       <td class="no">${nf.format(i+1)}</td>
-      <td class="c-jb"><button class="jb" type="button" aria-expanded="${open}" aria-controls="d${i}">${chev}<span>${esc(r._jb)}</span></button><span class="ev">${esc(r.pg)}</span></td>
+      <td class="c-jb"><button class="jb" type="button" aria-expanded="${open}" aria-controls="d${i}">${chev}<span>${esc(r._jb)}</span></button><span class="sub">${esc(r.pg)}</span></td>
       <td class="c-in" data-l="Instansi"><div><div class="inst">${esc(r.in)}</div><div class="lok">${esc(r.lk)}</div></div></td>
       <td class="c-pd" data-l="Pendidikan">${pendCell(r)}</td>
       <td class="c-jf" data-l="Jenis formasi"><span class="jf${r.jf!=='UMUM'?' sp':''}">${esc(jfName(r.jf))}</span></td>
       <td class="c-gj" data-l="Range gaji">${g?`<span class="gaji">${esc(g)}</span>`:'<span class="gaji na">Belum dicantumkan</span>'}</td>
-      <td class="keb" data-l="Kebutuhan"><span class="hl">${nf.format(r.n)}</span><small>orang</small></td>
+      <td class="keb" data-l="Kebutuhan"><span class="pill">${nf.format(r.n)}</span><small>orang</small></td>
       <td class="c-kt" data-l="Keterangan">${ktCell(r)}</td></tr>
       ${open?`<tr class="det" id="d${i}"><td colspan="8">${detail(r)}</td></tr>`:''}`}).join('');
   const btn=(p,l,dis,cur)=>`<button type="button" data-p="${p}"${dis?' disabled':''}${cur?' aria-current="page"':''}>${l}</button>`;
-  let nums=[];const add=p=>{if(!nums.includes(p)&&p>=1&&p<=pages)nums.push(p)};
-  [1,page-1,page,page+1,pages].forEach(add);nums.sort((a,b)=>a-b);
+  const nums=[];[1,page-1,page,page+1,pages].forEach(p=>{if(!nums.includes(p)&&p>=1&&p<=pages)nums.push(p)});nums.sort((a,b)=>a-b);
   let html=btn(page-1,'Sebelumnya',page===1),prev=0;
-  for(const p of nums){if(p-prev>1)html+='<button type="button" disabled>…</button>';html+=btn(p,nf.format(p),false,p===page);prev=p}
+  for(const p of nums){if(p-prev>1)html+='<button type="button" disabled aria-hidden="true">…</button>';html+=btn(p,nf.format(p),false,p===page);prev=p}
   $('pager').innerHTML=html+btn(page+1,'Berikutnya',page===pages);
 }
 
+function buildArc(){
+  const by={};
+  for(const r of ROWS){const o=by[r.in]=by[r.in]||{in:r.in,f:0,n:0,g0:Infinity,g1:0};o.f++;o.n+=r.n;if(r.g0)o.g0=Math.min(o.g0,r.g0);if(r.g1)o.g1=Math.max(o.g1,r.g1)}
+  const ins=Object.values(by).sort((a,b)=>b.n-a.n);
+  const total=ROWS.reduce((a,r)=>a+r.n,0),one=ROWS.filter(r=>r.n===1).length;
+  const SLOTS=9,C=4,slots=new Array(SLOTS).fill(null);
+  slots[C]={t:'dark'};slots[5]={t:'lime'};
+  const order=[3,2,6,1,7,0,8].filter(s=>!slots[s]);
+  ins.forEach((o,i)=>{if(i<order.length)slots[order[i]]={t:'ins',o}});
+  const max=Math.max(...ins.map(o=>o.n));
+  $('arc').innerHTML=slots.map((s,k)=>{
+    const d=k-C,st=`--d:${d};--ty:${Math.round(Math.abs(d)**1.5*7)}px;--tz:${-Math.abs(d)*34}px;--ry:${-d*12}deg;--k:${Math.abs(d)}`;
+    if(!s)return `<div class="card ghost" style="${st}" aria-hidden="true"><span class="ci">Instansi lain</span><b>Belum ada</b></div>`;
+    if(s.t==='dark')return `<button type="button" class="card dark" style="${st}" data-ins=""><span class="ci">Seluruh instansi</span><b>${nf.format(total)}</b><span class="cu">orang dibutuhkan</span><span class="cf">${nf.format(ROWS.length)} formasi, ${nf.format(ins.length)} instansi</span></button>`;
+    if(s.t==='lime')return `<button type="button" class="card lime" style="${st}" data-sort="keb"><span class="ci">Formasi dengan kebutuhan 1 orang</span><b>${nf.format(one)}</b><span class="cu">dari ${nf.format(ROWS.length)} formasi</span><span class="cf">Urutkan dari kebutuhan terbanyak</span></button>`;
+    const o=s.o,g=o.g1?`Rp${jt(o.g0)}–${jt(o.g1)} jt`:'Gaji belum dicantumkan';
+    return `<button type="button" class="card" style="${st}" data-ins="${esc(o.in)}" aria-label="${esc(o.in)}: ${nf.format(o.n)} orang dibutuhkan, ${nf.format(o.f)} formasi. Saring tabel."><span class="ci">${esc(o.in)}</span><b>${nf.format(o.n)}</b><span class="cu">orang, ${nf.format(o.f)} formasi</span><span class="bar"><i style="width:${Math.max(4,Math.round(o.n/max*100))}%"></i></span><span class="cf">${esc(g)}</span></button>`;
+  }).join('');
+}
+
+$('arc').addEventListener('click',e=>{
+  const c=e.target.closest('button.card');if(!c)return;
+  if(c.dataset.sort){F.sort.value=c.dataset.sort}else{F.ins.value=c.dataset.ins||''}
+  apply();$('formasi').scrollIntoView({block:'start'});
+});
 $('tb').addEventListener('click',e=>{
   const tr=e.target.closest('tr.row');if(!tr||e.target.closest('a'))return;
   const i=+tr.dataset.i;openIdx=openIdx===i?null:i;render();
@@ -320,18 +446,16 @@ const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r
 const fmtTime=iso=>{try{return new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeStyle:'short',timeZone:'Asia/Jakarta'}).format(new Date(iso))+' WIB'}catch(e){return iso}};
 let live=true;
 getJSON('/api/formasi').catch(()=>{live=false;return getJSON('data.json')}).then(d=>{
-  TEKS=d.teks;const rows=d.rows;
-  $('upd').textContent=(live?'Data terbaru, diperbarui ':'Salinan data per ')+fmtTime(d.updated)+'.';
+  TEKS=d.teks;
+  $('upd').innerHTML=`Data <a href="https://sscasn.bkn.go.id/daftar-formasi/">SSCASN BKN</a>, ${live?'diperbarui':'salinan per'} ${esc(fmtTime(d.updated))}`;
   const jjOf=j=>{const p=j.split(' ')[0];return ['S-1','D-III','D-IV','S-2'].includes(p)?p:['SMA','SMK','SLTA','SLTA/SMA','MADRASAH'].includes(p)?'SLTA/SMK':'Profesi'};
-  ROWS=rows.map((r,i)=>Object.assign(r,{_i:i,_jb:tc(r.jb),_jt:r.jr.map(tc),_jl:r.jr.map(j=>j.toLowerCase()),_jj:r.jr.map(jjOf),_s:(r.jb+' '+r.in+' '+r.lk).toLowerCase()}));
+  ROWS=d.rows.map((r,i)=>Object.assign(r,{_i:i,_jb:tc(r.jb),_jt:r.jr.map(tc),_jl:r.jr.map(j=>j.toLowerCase()),_jj:r.jr.map(jjOf),_s:(r.jb+' '+r.in+' '+r.lk).toLowerCase()}));
+  if(!ROWS.length){$('arc').hidden=true;$('sum').textContent='Belum ada formasi';$('tb').innerHTML='<tr><td colspan="8" class="state"><b>Belum ada formasi CASN Nasional</b>SSCASN belum menampilkan formasi untuk seleksi ini. Coba lagi nanti.</td></tr>';return}
   const uniq=a=>[...new Set(a)];
-  $('fTot').textContent=nf.format(ROWS.length);
-  $('fKeb').textContent=nf.format(ROWS.reduce((a,r)=>a+r.n,0));
-  $('fIns').textContent=nf.format(uniq(ROWS.map(r=>r.in)).length);
-  $('fKet').textContent=nf.format(ROWS.filter(r=>r.kt.length).length);
   $('tOne').textContent=nf.format(ROWS.filter(r=>r.n===1).length)+' dari '+nf.format(ROWS.length);
   const gs=ROWS.filter(r=>r.g0&&r.g1);
   if(gs.length)$('tGaji').textContent=`Rp${jt(Math.min(...gs.map(r=>r.g0)))}–${jt(Math.max(...gs.map(r=>r.g1)))} jt`;
+  buildArc();
   const jurs=uniq(ROWS.flatMap(r=>r._jt)).sort((a,b)=>a.localeCompare(b,'id'));
   $('jurList').innerHTML=jurs.map(j=>`<option value="${esc(j)}"></option>`).join('');
   fill(F.jj,JJ_ORDER.filter(k=>ROWS.some(r=>r.jj.includes(k))));
@@ -344,7 +468,11 @@ getJSON('/api/formasi').catch(()=>{live=false;return getJSON('data.json')}).then
   restore();
   for(const k of ['jj','ins','jf','pg','ev'])if(F[k].value&&![...F[k].options].some(o=>o.value===F[k].value))F[k].value='';
   apply();
-}).catch(()=>{$('sum').textContent='Data gagal dimuat';$('upd').textContent='Data gagal dimuat.';$('tb').innerHTML='<tr><td colspan="8" class="state"><b>Data formasi gagal dimuat</b>Muat ulang halaman ini. Jika masih gagal, buka langsung laman resmi SSCASN.</td></tr>'});
+}).catch(()=>{
+  $('upd').textContent='Data gagal dimuat dari SSCASN.';$('arc').hidden=true;
+  $('sum').textContent='Data gagal dimuat';
+  $('tb').innerHTML='<tr><td colspan="8" class="state"><b>Data formasi gagal dimuat</b>Muat ulang halaman ini. Jika masih gagal, buka langsung <a href="https://sscasn.bkn.go.id/daftar-formasi/">laman resmi SSCASN</a>.</td></tr>';
+});
 }
 </script>
 </body>
