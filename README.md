@@ -22,8 +22,10 @@ Website kini selalu memakai `data.json`, dan tanggal salinannya tampil di hero d
 ## Cara memperbarui data
 
 1. Buka `https://cpns2026.vercel.app/update.html` dan ikuti langkah di sana:
-   - Simpan respons `https://api-rekrutmen.bkn.go.id/portal/api/spf` dari browser sebagai `spf.json`
-     (jika ditolak, salin respons `spf` lewat DevTools di halaman daftar formasi SSCASN).
+   - Simpan respons formasi dari browser sebagai `spf.json`
+     Sejak Desember 2026 alamatnya dua langkah: ambil `event_id` Seleksi CASN Nasional 2026 dari
+     `https://api-rekrutmen.bkn.go.id/portal/api/event`, lalu buka `.../portal/api/spf/<event_id>`.
+     (Atau salin respons `spf/...` lewat DevTools di halaman daftar formasi SSCASN.)
    - Pilih file itu (atau tempel isinya), periksa ringkasan perubahan, lalu unduh `data.json`.
 2. Ganti `data.json` di repo GitHub dengan file baru. Vercel memasang versi baru otomatis.
 

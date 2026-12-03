@@ -1,19 +1,18 @@
-// Membuat ulang data.json (salinan cadangan bila API SSCASN sedang tidak bisa diakses).
-// Pakai:  node scripts/snapshot.js            -> ambil langsung dari SSCASN
-//         node scripts/snapshot.js spf.json   -> dari file respons API yang sudah diunduh
+// Membuat ulang data.json dari file respons API SSCASN yang kamu simpan dari browser.
+// Pakai:  node scripts/snapshot.js spf.json
+// (BKN memblokir akses otomatis, jadi file spf.json harus diunduh manual lewat browser.)
 
 const fs = require("fs");
 const path = require("path");
-const { SOURCE_URL, transform } = require("../lib/transform");
+const { transform } = require("../lib/transform");
 
-(async () => {
-  const file = process.argv[2];
-  const json = file
-    ? JSON.parse(fs.readFileSync(file, "utf8"))
-    : await (await fetch(SOURCE_URL)).json();
-  const updated = process.argv[3] || new Date().toISOString();
-  const data = transform(json, updated);
-  const out = path.join(__dirname, "..", "data.json");
-  fs.writeFileSync(out, JSON.stringify(data));
-  console.log(`${data.rows.length} formasi, ${data.rows.reduce((a, r) => a + r.n, 0)} kebutuhan -> ${out}`);
-})();
+const file = process.argv[2];
+if (!file) {
+  console.error("Sebutkan file respons SSCASN, contoh: node scripts/snapshot.js spf.json");
+  process.exit(1);
+}
+const updated = new Date(fs.statSync(file).mtime).toISOString();
+const data = transform(JSON.parse(fs.readFileSync(file, "utf8")), updated);
+const out = path.join(__dirname, "..", "data.json");
+fs.writeFileSync(out, JSON.stringify(data));
+console.log(`${data.rows.length} formasi, ${data.rows.reduce((a, r) => a + r.n, 0)} kebutuhan -> ${out}`);

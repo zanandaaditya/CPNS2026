@@ -35,6 +35,9 @@ code{font-size:14px;background:var(--tint);padding:1px 6px;border-radius:6px;ove
 details{margin-top:6px;font-size:15px}summary{font-weight:600;color:var(--blue-ink);min-height:32px}
 details ol{padding-left:20px;margin:8px 0 0}
 .copyrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.evf{margin:10px 0 6px}
+.evf input{height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:15px ui-monospace,monospace;color:inherit;width:100%;max-width:460px}
+a.btn{text-decoration:none}a.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 label{font-weight:600;font-size:14px}
 input[type=file]{font-size:15px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--tint);width:100%}
@@ -65,18 +68,20 @@ textarea{width:100%;min-height:110px;padding:12px;border:1px solid var(--line);b
 <main>
   <a class="back" href="./">Kembali ke daftar formasi</a>
   <h1>Perbarui data formasi</h1>
-  <p class="lede">BKN memblokir pengambilan data otomatis, jadi data website ini diperbarui dari file yang kamu simpan sendiri lewat browser. Semua proses berjalan di browser ini, tidak ada data yang dikirim ke mana pun.</p>
+  <p class="lede">BKN memblokir pengambilan data otomatis, jadi data website ini diperbarui dari file yang kamu simpan sendiri lewat browser. Sejak Desember 2026 SSCASN memisahkan data per seleksi, jadi kamu perlu <code>event_id</code> seleksinya dulu. Semua proses berjalan di browser ini, tidak ada data yang dikirim ke mana pun.</p>
 
   <section class="card" aria-labelledby="h1s">
     <h2 id="h1s">Langkah</h2>
     <ol class="steps">
-      <li>Buka alamat API SSCASN di tab baru, lalu simpan halamannya dengan <b>Ctrl+S</b> (Mac: Cmd+S) sebagai <code>spf.json</code>.
-        <div class="copyrow"><a href="https://api-rekrutmen.bkn.go.id/portal/api/spf">Buka API SSCASN</a><button type="button" class="btn btn-line" id="copyUrl">Salin alamatnya</button><span id="copyMsg" class="small" aria-live="polite"></span></div>
-        <details><summary>Muncul tulisan "bot access not allowed"?</summary>
+      <li>Buka <a href="https://api-rekrutmen.bkn.go.id/portal/api/event">daftar seleksi SSCASN</a> di tab baru. Cari entri <b>Seleksi CASN Nasional 2026</b>, lalu salin nilai <code>event_id</code> miliknya.</li>
+      <li>Tempel <code>event_id</code> itu di sini, lalu buka data formasinya dan simpan halamannya dengan <b>Ctrl+S</b> (Mac: Cmd+S) sebagai <code>spf.json</code>.
+        <div class="f evf"><label for="eid">event_id Seleksi CASN Nasional 2026</label><input id="eid" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Tempel event_id di sini"></div>
+        <div class="copyrow"><a class="btn btn-blue" id="openSpf" href="#" aria-disabled="true">Buka data formasi</a><button type="button" class="btn btn-line" id="copyUrl" disabled>Salin alamatnya</button><span id="copyMsg" class="small" aria-live="polite"></span></div>
+        <details><summary>Lebih mudah lewat DevTools?</summary>
           <ol>
-            <li>Buka <a href="https://sscasn.bkn.go.id/daftar-formasi/">sscasn.bkn.go.id/daftar-formasi</a> dan tekan <b>F12</b> untuk membuka DevTools, lalu pilih tab <b>Network</b>.</li>
-            <li>Muat ulang halaman, lalu ketik <code>spf</code> di kotak filter.</li>
-            <li>Klik kanan baris <code>spf</code>, pilih <b>Copy</b>, lalu <b>Copy response</b>. Tempel hasilnya di kotak di bawah.</li>
+            <li>Buka <a href="https://sscasn.bkn.go.id/daftar-formasi/">sscasn.bkn.go.id/daftar-formasi</a>, tekan <b>F12</b>, lalu pilih tab <b>Network</b>.</li>
+            <li>Pilih Seleksi CASN Nasional 2026 di halaman itu, lalu ketik <code>spf</code> di kotak filter Network.</li>
+            <li>Klik kanan baris <code>spf/…</code> yang muncul, pilih <b>Copy</b>, lalu <b>Copy response</b>. Tempel hasilnya di kotak di bawah dan lewati langkah 1–2.</li>
           </ol>
         </details>
       </li>
@@ -119,9 +124,12 @@ const ready=()=>{$('run').disabled=!(fileObj||$('paste').value.trim())};
 $('file').addEventListener('change',e=>{fileObj=e.target.files[0]||null;if(fileObj)$('paste').value='';setStatus(fileObj?`File dipilih: ${fileObj.name}. Pilih "Proses data".`:'Belum ada file. Pilih file atau tempel isinya untuk mulai.');ready()});
 $('paste').addEventListener('input',()=>{if($('paste').value.trim()){fileObj=null;$('file').value=''}ready()});
 
+const spfUrl=()=>{const id=$('eid').value.replace(/^[\s"',]+|[\s"',]+$/g,'');return id?`${FormasiTransform.SPF_URL}/${encodeURIComponent(id)}`:''};
+const syncEid=()=>{const u=spfUrl(),a=$('openSpf');a.href=u||'#';a.setAttribute('aria-disabled',u?'false':'true');a.tabIndex=u?0:-1;$('copyUrl').disabled=!u;$('copyMsg').textContent=''};
+$('eid').addEventListener('input',syncEid);syncEid();
 $('copyUrl').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText('https://api-rekrutmen.bkn.go.id/portal/api/spf');$('copyMsg').textContent='Alamat tersalin.'}
-  catch(e){$('copyMsg').textContent='Tidak bisa menyalin otomatis. Salin dari tautan di sebelah kiri.'}
+  try{await navigator.clipboard.writeText(spfUrl());$('copyMsg').textContent='Alamat tersalin.'}
+  catch(e){$('copyMsg').textContent='Tidak bisa menyalin otomatis. Klik "Buka data formasi" saja.'}
 });
 
 function summarize(d){
@@ -135,10 +143,10 @@ $('run').addEventListener('click',async()=>{
     let text,updated;
     if(fileObj){text=await fileObj.text();updated=new Date(fileObj.lastModified||Date.now()).toISOString()}
     else{text=$('paste').value;updated=new Date().toISOString()}
-    if(/bot access not allowed/i.test(text))throw new Error('Isinya adalah penolakan dari BKN ("bot access not allowed"), bukan data formasi. Pakai cara DevTools di langkah 1.');
+    if(/bot access not allowed/i.test(text))throw new Error('Isinya adalah penolakan dari BKN ("bot access not allowed"), bukan data formasi. Pakai cara DevTools di langkah 2.');
     let json;try{json=JSON.parse(text)}catch(e){throw new Error('Isinya bukan JSON yang utuh. Pastikan seluruh respons tersalin, dari tanda { pertama sampai } terakhir.')}
     output=FormasiTransform.transform(json,updated);
-    if(!output.rows.length)throw new Error('File terbaca, tapi tidak ada formasi Seleksi CASN Nasional di dalamnya. Data lama tidak perlu diganti.');
+    if(!output.rows.length){const ev=FormasiTransform.eventNames(json);throw new Error(ev.length?`File terbaca, tapi isinya seleksi lain (${ev.join(', ')}). Ulangi dengan event_id Seleksi CASN Nasional 2026.`:'File terbaca, tapi tidak berisi formasi. Periksa lagi event_id-nya. Data lama tidak perlu diganti.')}
     const now=summarize(output);
     let old=null;
     try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok)old=summarize(await r.json())}catch(e){}
