@@ -311,7 +311,7 @@ footer p{margin:0 0 6px;max-width:72ch}
 <footer>
   <div class="wrap">
     <div>
-      <p>Data diambil dari daftar formasi publik <a href="https://sscasn.bkn.go.id/daftar-formasi/">SSCASN BKN</a> dan disegarkan paling lambat setiap 10 menit. Selalu cocokkan dengan laman resmi dan pengumuman instansi sebelum mendaftar.</p>
+      <p>Data disalin dari daftar formasi publik <a href="https://sscasn.bkn.go.id/daftar-formasi/">SSCASN BKN</a> dan diperbarui secara manual<span id="srcDate"></span>. Formasi yang baru ditambahkan BKN setelah tanggal itu belum tampil di sini, jadi selalu cocokkan dengan laman resmi dan pengumuman instansi sebelum mendaftar.</p>
       <p>Logo instansi berasal dari aset laman SSCASN BKN. Keterangan disusun dari daftar dokumen tiap formasi. Pasfoto, ijazah, transkrip nilai, surat lamaran, dan surat pernyataan standar dihitung sebagai dokumen umum.</p>
     </div>
     <p class="credit">Created by Zananda Aditya</p>
@@ -499,10 +499,10 @@ $('reset').addEventListener('click',()=>{for(const k in F){if(F[k].type==='check
 
 const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{if(!d||!Array.isArray(d.rows))throw new Error('format');return d});
 const fmtTime=iso=>{try{return new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeStyle:'short',timeZone:'Asia/Jakarta'}).format(new Date(iso))+' WIB'}catch(e){return iso}};
-let live=true;
-getJSON('/api/formasi').catch(()=>{live=false;return getJSON('data.json')}).then(d=>{
+getJSON('data.json').then(d=>{
   TEKS=d.teks;
-  $('upd').innerHTML=`Data <a href="https://sscasn.bkn.go.id/daftar-formasi/">SSCASN BKN</a>, ${live?'diperbarui':'salinan per'} ${esc(fmtTime(d.updated))}`;
+  $('upd').innerHTML=`Data <a href="https://sscasn.bkn.go.id/daftar-formasi/">SSCASN BKN</a>, salinan per ${esc(fmtTime(d.updated))}`;
+  $('srcDate').textContent=`, terakhir ${fmtTime(d.updated)}`;
   const jjOf=j=>{const p=j.split(' ')[0];return ['S-1','D-III','D-IV','S-2'].includes(p)?p:['SMA','SMK','SLTA','SLTA/SMA','MADRASAH'].includes(p)?'SLTA/SMK':'Profesi'};
   ROWS=d.rows.map((r,i)=>Object.assign(r,{_i:i,_jb:tc(r.jb),_jt:r.jr.map(tc),_jl:r.jr.map(j=>j.toLowerCase()),_jj:r.jr.map(jjOf),_s:(r.jb+' '+r.in+' '+r.lk).toLowerCase()}));
   if(!ROWS.length){$('arc').hidden=true;$('arcrow').hidden=true;$('sum').textContent='Belum ada formasi';$('tb').innerHTML='<tr><td colspan="8" class="state"><b>Belum ada formasi CASN Nasional</b>SSCASN belum menampilkan formasi untuk seleksi ini. Coba lagi nanti.</td></tr>';return}

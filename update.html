@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Perbarui data formasi, CPNS 2026</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Alat admin untuk memperbarui data.json. Mengikuti token website utama (biru langit, lime, Plus Jakarta Sans)
+   tapi tenang: satu kolom, langkah bernomor karena memang berurutan, hasil besar setelah file diproses. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1520);--surface:light-dark(#ffffff,#111f2e);--tint:light-dark(#eef5fc,#0e1b29);
+  --ink:light-dark(#0f1b2a,#e7eef6);--soft:light-dark(#4d5d70,#a3b5c8);--line:light-dark(#dbe6f0,#1f3245);
+  --blue:light-dark(#1468c8,#5aa8ef);--blue-ink:light-dark(#0f58ab,#8cc4f5);--lime:#d8f667;--lime-ink:#14220a;
+  --bad:light-dark(#b42318,#ff9b8f);--bad-bg:light-dark(#fdecea,#3a1512);--ok-bg:light-dark(#effcc4,#26320c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--tint);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--blue-ink)}
+a[href],button:not(:disabled),label[for],summary{cursor:pointer}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) 16px 64px}
+.back{display:inline-block;margin-bottom:18px;font-weight:600;font-size:15px}
+h1{font-size:clamp(28px,4vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.12;margin:0}
+.lede{color:var(--soft);margin:10px 0 28px;max-width:60ch}
+.card{background:var(--surface);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin-bottom:12px}ol.steps li::marker{font-weight:700;color:var(--blue-ink)}
+code{font-size:14px;background:var(--tint);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+details{margin-top:6px;font-size:15px}summary{font-weight:600;color:var(--blue-ink);min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}
+.copyrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+label{font-weight:600;font-size:14px}
+input[type=file]{font-size:15px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--tint);width:100%}
+textarea{width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:14px/1.4 ui-monospace,monospace;resize:vertical}
+.or{color:var(--soft);font-size:14px;margin:4px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:600}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover:not(:disabled){filter:brightness(1.08)}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}.btn-lime:hover{filter:brightness(1.05)}
+.btn-line{background:transparent;border-color:var(--line);color:var(--ink)}.btn-line:hover{border-color:var(--ink)}
+.btn:active:not(:disabled){transform:translateY(1px)}.btn:disabled{opacity:.5}
+.status{border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px}
+.status[hidden]{display:none}
+.status.err{background:var(--bad-bg);color:var(--bad)}
+.status.info{background:var(--tint);color:var(--soft)}
+.result{background:var(--ok-bg)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+.figs div{background:var(--surface);border-radius:14px;padding:12px 14px}
+.figs b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--soft)}
+.figs em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--blue-ink)}
+.diff{margin:0 0 16px;padding-left:20px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.small{font-size:14px;color:var(--soft);margin:12px 0 0}
+@media(max-width:520px){.figs{grid-template-columns:minmax(0,1fr)}.actions .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">Kembali ke daftar formasi</a>
+  <h1>Perbarui data formasi</h1>
+  <p class="lede">BKN memblokir pengambilan data otomatis, jadi data website ini diperbarui dari file yang kamu simpan sendiri lewat browser. Semua proses berjalan di browser ini, tidak ada data yang dikirim ke mana pun.</p>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">Langkah</h2>
+    <ol class="steps">
+      <li>Buka alamat API SSCASN di tab baru, lalu simpan halamannya dengan <b>Ctrl+S</b> (Mac: Cmd+S) sebagai <code>spf.json</code>.
+        <div class="copyrow"><a href="https://api-rekrutmen.bkn.go.id/portal/api/spf">Buka API SSCASN</a><button type="button" class="btn btn-line" id="copyUrl">Salin alamatnya</button><span id="copyMsg" class="small" aria-live="polite"></span></div>
+        <details><summary>Muncul tulisan "bot access not allowed"?</summary>
+          <ol>
+            <li>Buka <a href="https://sscasn.bkn.go.id/daftar-formasi/">sscasn.bkn.go.id/daftar-formasi</a> dan tekan <b>F12</b> untuk membuka DevTools, lalu pilih tab <b>Network</b>.</li>
+            <li>Muat ulang halaman, lalu ketik <code>spf</code> di kotak filter.</li>
+            <li>Klik kanan baris <code>spf</code>, pilih <b>Copy</b>, lalu <b>Copy response</b>. Tempel hasilnya di kotak di bawah.</li>
+          </ol>
+        </details>
+      </li>
+      <li>Pilih file itu, atau tempel isinya, di bawah ini. Periksa ringkasan perubahannya.</li>
+      <li>Unduh <code>data.json</code> yang baru, lalu ganti file <code>data.json</code> lama di repo GitHub website ini. Vercel akan memasang versi baru dalam satu atau dua menit.</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">File dari SSCASN</h2>
+    <div class="f"><label for="file">Pilih file spf.json</label><input type="file" id="file" accept=".json,application/json"></div>
+    <p class="or">atau</p>
+    <div class="f"><label for="paste">Tempel isi respons spf</label><textarea id="paste" spellcheck="false" placeholder='{"error":false,"message":"...","data":[...]}'></textarea></div>
+    <button type="button" class="btn btn-blue" id="run" disabled>Proses data</button>
+    <div class="status info" id="status" role="status" aria-live="polite">Belum ada file. Pilih file atau tempel isinya untuk mulai.</div>
+  </section>
+
+  <section class="card result" id="result" aria-labelledby="h3s" hidden>
+    <h2 id="h3s">Siap dipasang</h2>
+    <div class="figs" id="figs"></div>
+    <ul class="diff" id="diff"></ul>
+    <div class="actions">
+      <button type="button" class="btn btn-lime" id="download">Unduh data.json</button>
+      <button type="button" class="btn btn-line" id="again">Proses file lain</button>
+    </div>
+    <p class="small" id="stamp"></p>
+  </section>
+</main>
+<script src="lib/transform.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat('id-ID');
+const fmt=iso=>new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeStyle:'short',timeZone:'Asia/Jakarta'}).format(new Date(iso))+' WIB';
+let fileObj=null,output=null;
+
+const setStatus=(msg,kind)=>{const s=$('status');s.hidden=!msg;s.className='status '+(kind||'info');s.textContent=msg||''};
+const ready=()=>{$('run').disabled=!(fileObj||$('paste').value.trim())};
+
+$('file').addEventListener('change',e=>{fileObj=e.target.files[0]||null;if(fileObj)$('paste').value='';setStatus(fileObj?`File dipilih: ${fileObj.name}. Pilih "Proses data".`:'Belum ada file. Pilih file atau tempel isinya untuk mulai.');ready()});
+$('paste').addEventListener('input',()=>{if($('paste').value.trim()){fileObj=null;$('file').value=''}ready()});
+
+$('copyUrl').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('https://api-rekrutmen.bkn.go.id/portal/api/spf');$('copyMsg').textContent='Alamat tersalin.'}
+  catch(e){$('copyMsg').textContent='Tidak bisa menyalin otomatis. Salin dari tautan di sebelah kiri.'}
+});
+
+function summarize(d){
+  const ins=new Set(d.rows.map(r=>r.in));
+  return {n:d.rows.length,k:d.rows.reduce((a,r)=>a+r.n,0),ins};
+}
+
+$('run').addEventListener('click',async()=>{
+  $('run').disabled=true;$('result').hidden=true;setStatus('Memproses data…');
+  try{
+    let text,updated;
+    if(fileObj){text=await fileObj.text();updated=new Date(fileObj.lastModified||Date.now()).toISOString()}
+    else{text=$('paste').value;updated=new Date().toISOString()}
+    if(/bot access not allowed/i.test(text))throw new Error('Isinya adalah penolakan dari BKN ("bot access not allowed"), bukan data formasi. Pakai cara DevTools di langkah 1.');
+    let json;try{json=JSON.parse(text)}catch(e){throw new Error('Isinya bukan JSON yang utuh. Pastikan seluruh respons tersalin, dari tanda { pertama sampai } terakhir.')}
+    output=FormasiTransform.transform(json,updated);
+    if(!output.rows.length)throw new Error('File terbaca, tapi tidak ada formasi Seleksi CASN Nasional di dalamnya. Data lama tidak perlu diganti.');
+    const now=summarize(output);
+    let old=null;
+    try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok)old=summarize(await r.json())}catch(e){}
+    const delta=(a,b)=>b==null?'':a===b?'sama seperti sebelumnya':`${a>b?'+':''}${nf.format(a-b)} dari data sekarang`;
+    $('figs').innerHTML=[
+      [now.n,'formasi',old&&delta(now.n,old.n)],[now.k,'orang dibutuhkan',old&&delta(now.k,old.k)],[now.ins.size,'instansi',old&&delta(now.ins.size,old.ins.size)]
+    ].map(([v,l,d])=>`<div><b>${nf.format(v)}</b><span>${l}</span>${d?`<em>${d}</em>`:''}</div>`).join('');
+    const items=[];
+    if(old){
+      const added=[...now.ins].filter(x=>!old.ins.has(x)),gone=[...old.ins].filter(x=>!now.ins.has(x));
+      added.forEach(x=>items.push(`Instansi baru: ${x}`));gone.forEach(x=>items.push(`Tidak ada lagi: ${x}`));
+      if(!items.length)items.push('Tidak ada instansi yang bertambah atau hilang.');
+    }else items.push('Data yang sedang tayang tidak bisa dibaca, jadi perbandingan tidak tersedia.');
+    $('diff').replaceChildren(...items.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+    $('stamp').textContent=`Tanggal data yang akan tampil di website: ${fmt(updated)}.`;
+    setStatus('');$('result').hidden=false;$('download').focus();
+  }catch(e){setStatus(e.message||String(e),'err');output=null}
+  finally{ready()}
+});
+
+$('download').addEventListener('click',()=>{
+  if(!output)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='data.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+$('again').addEventListener('click',()=>{output=null;fileObj=null;$('file').value='';$('paste').value='';$('result').hidden=true;setStatus('Belum ada file. Pilih file atau tempel isinya untuk mulai.');ready();$('file').focus()});
+}
+</script>
+</body>
+</html>
